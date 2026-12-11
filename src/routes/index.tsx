@@ -27,7 +27,7 @@ function Landing() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate({ to: "/hoje" });
+      if (data.session) navigate({ to: "/calendario" });
     });
   }, [navigate]);
 
@@ -36,7 +36,7 @@ function Landing() {
       <div className="grid size-12 place-items-center rounded-xl bg-brand font-display text-lg font-bold text-brand-foreground">
         R
       </div>
-      <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+      <p className="mt-6 text-[11px] text-muted-foreground">
         Residência médica
       </p>
       <h1 className="mt-2 max-w-xl font-display text-3xl font-semibold sm:text-4xl">

@@ -13,7 +13,7 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <div className={`rounded-2xl border border-border bg-card p-5 ${className}`}>
+    <div className={`rounded-xl border border-border bg-card p-5 ${className}`}>
       {(title || action) && (
         <div className="flex items-center justify-between gap-3">
           {title && <h2 className="font-display text-base font-semibold">{title}</h2>}
@@ -39,12 +39,10 @@ export function Stat({
   progress?: number;
 }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
-      <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-        {label}
-      </p>
+    <div className="rounded-xl border border-border bg-card p-4">
+      <p className="text-sm text-muted-foreground">{label}</p>
       <p
-        className={`mt-2 font-display text-2xl font-semibold sm:text-3xl ${
+        className={`mt-1 font-display text-2xl font-semibold ${
           tone === "rose" ? "text-rose" : tone === "brand" ? "text-brand" : ""
         }`}
       >
@@ -69,7 +67,7 @@ export function PriorityTag({ level }: { level: PriorityLevel }) {
     <span
       className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${meta.bg} ${meta.text}`}
     >
-      {meta.emoji} {meta.label}
+      {meta.label}
     </span>
   );
 }

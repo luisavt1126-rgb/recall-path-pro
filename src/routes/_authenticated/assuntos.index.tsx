@@ -338,7 +338,7 @@ function SubjectsPage() {
                   onChange={(e) => setQuestionsDone(e.target.checked)}
                   className="h-4 w-4 accent-[var(--brand)]"
                 />
-                <span>❓ Fiz questões no primeiro contato</span>
+                <span>Fiz questões no primeiro contato</span>
               </label>
               {questionsDone && (
                 <div className="mt-2 grid grid-cols-2 gap-2">

@@ -394,7 +394,7 @@ function ErrosPage() {
                       {ERROR_STATUS_LABEL[normalizeStatus(e.status)]}
                     </span>
                   </div>
-                  {e.what && <p className="mt-1 text-sm">💭 {e.what}</p>}
+                  {e.what && <p className="mt-1 text-sm">{e.what}</p>}
                   <p className="mt-0.5 text-xs text-muted-foreground">
                     {e.error_count} erro(s) · {e.reason}
                     {e.note ? ` · "${e.note}"` : ""} · {formatDate(e.created_at)}

@@ -208,7 +208,7 @@ function QuestionsPage() {
       <Panel
         title="Relatório do mês"
         action={
-          <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             {monthLabel}
           </span>
         }
@@ -219,8 +219,8 @@ function QuestionsPage() {
           <div className="grid gap-5 sm:grid-cols-2">
             {(
               [
-                { label: "🟢 Melhores assuntos", rows: monthBest, good: true },
-                { label: "🔴 Assuntos mais frágeis", rows: monthWorst, good: false },
+                { label: "Melhores assuntos", rows: monthBest, good: true },
+                { label: "Assuntos mais frágeis", rows: monthWorst, good: false },
               ] as const
             ).map((block) => (
               <div key={block.label}>

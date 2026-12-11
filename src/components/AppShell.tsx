@@ -21,13 +21,13 @@ import { useProfile, useStudySessions } from "@/lib/data";
 import { decimalHours, longDate, startOfWeek } from "@/lib/format";
 
 const NAV = [
-  { to: "/hoje", label: "Hoje", icon: LayoutGrid },
+  { to: "/calendario", label: "Agenda", icon: CalendarDays },
+  { to: "/hoje", label: "Painel", icon: LayoutGrid },
   { to: "/assuntos", label: "Assuntos", icon: BookOpen },
   { to: "/revisoes", label: "Revisões", icon: ListChecks },
   { to: "/baralhos", label: "Baralhos Anki", icon: Layers },
   { to: "/questoes", label: "Questões", icon: ListChecks },
   { to: "/erros", label: "Erros", icon: AlertTriangle },
-  { to: "/calendario", label: "Calendário", icon: CalendarDays },
   { to: "/provas", label: "Provas", icon: GraduationCap },
   { to: "/temporizador", label: "Temporizador", icon: Timer },
   { to: "/graficos", label: "Gráficos", icon: BarChart3 },
@@ -35,13 +35,20 @@ const NAV = [
 ] as const;
 
 const MOBILE_NAV = [
-  { to: "/hoje", label: "Hoje", icon: LayoutGrid },
+  { to: "/calendario", label: "Agenda", icon: CalendarDays },
+  { to: "/hoje", label: "Painel", icon: LayoutGrid },
   { to: "/assuntos", label: "Assuntos", icon: BookOpen },
   { to: "/erros", label: "Erros", icon: AlertTriangle },
-  { to: "/calendario", label: "Agenda", icon: CalendarDays },
   { to: "/provas", label: "Provas", icon: GraduationCap },
   { to: "/temporizador", label: "Timer", icon: Timer },
 ] as const;
+
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 12) return "Bom dia";
+  if (h < 18) return "Boa tarde";
+  return "Boa noite";
+}
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { theme, toggle } = useTheme();
@@ -56,6 +63,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const goal = Number(profile?.weekly_goal_hours ?? 30);
   const pct = Math.min(100, Math.round((weekMinutes / 60 / (goal || 1)) * 100));
   const initial = (profile?.name ?? "L").charAt(0).toUpperCase();
+  const firstName = (profile?.name ?? "").trim().split(/\s+/)[0] || "estudante";
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -67,9 +75,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
             <div>
               <p className="font-display text-[15px] font-semibold leading-none">Residuum</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
-                Residência
-              </p>
+              <p className="mt-1 text-xs text-muted-foreground">Seus estudos</p>
             </div>
           </div>
           <nav className="flex flex-col gap-1 text-sm">
@@ -111,14 +117,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         </aside>
 
         <main className="min-w-0 flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
-          <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-4 border-b border-border bg-card/85 px-4 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] backdrop-blur sm:px-6">
+          <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-4 bg-background/90 px-4 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] backdrop-blur sm:px-6">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
-                {longDate(new Date())}
-              </p>
-              <h1 className="mt-1 font-display text-xl font-semibold sm:text-2xl">
-                Olá, {profile?.name ?? "estudante"}
+              <h1 className="font-display text-xl font-semibold sm:text-2xl">
+                {greeting()}, {firstName}
               </h1>
+              <p className="mt-0.5 text-sm text-muted-foreground">{longDate(new Date())}</p>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -131,7 +135,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   {theme === "dark" ? "Modo claro" : "Modo escuro"}
                 </span>
               </button>
-              <div className="grid size-9 place-items-center rounded-full bg-violet/15 font-display text-sm font-semibold text-violet">
+              <div className="grid size-9 place-items-center rounded-full bg-secondary font-display text-sm font-semibold text-foreground/70">
                 {initial}
               </div>
             </div>

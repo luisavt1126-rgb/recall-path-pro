@@ -173,7 +173,7 @@ export function PriorityRankings({ limit = 5 }: { limit?: number }) {
       <Panel
         title="🃏 Baralhos do Anki para hoje"
         action={
-          <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             atraso · último acesso · intervalo
           </span>
         }
@@ -183,9 +183,9 @@ export function PriorityRankings({ limit = 5 }: { limit?: number }) {
       </Panel>
 
       <Panel
-        title="📝 Assuntos prioritários"
+        title="Assuntos prioritários"
         action={
-          <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             questões · atraso · erros · tendência
           </span>
         }
@@ -211,7 +211,7 @@ export function PriorityRankings({ limit = 5 }: { limit?: number }) {
             }`}
             onClick={() => setTab("questions")}
           >
-            📝 Assuntos
+            Assuntos
           </button>
         </div>
         {tab === "decks" ? (

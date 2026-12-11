@@ -161,7 +161,7 @@ export function QuestionErrorSection({
                     onChange={(e) => setWhat(e.target.value)}
                     placeholder={WHAT_PLACEHOLDER}
                   />
-                  <p className="mt-1 text-right text-[10px] text-muted-foreground">
+                  <p className="mt-1 text-right text-xs text-muted-foreground">
                     {what.length}/{WHAT_MAX}
                   </p>
                 </Field>

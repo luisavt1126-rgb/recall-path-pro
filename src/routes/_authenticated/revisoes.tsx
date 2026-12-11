@@ -76,7 +76,7 @@ function ReviewsPage() {
 
       <Panel title="Fila de revisão">
         {queue.length === 0 ? (
-          <Empty>Tudo em dia. Nenhuma revisão pendente 🎉</Empty>
+          <Empty>Tudo em dia. Nenhuma revisão pendente</Empty>
         ) : (
           <div className="space-y-3">
             {queue.map(({ subject, level, reason }) => (
@@ -105,7 +105,7 @@ function ReviewsPage() {
                     search={{ tipo: "questoes" }}
                     className={`${buttonClass} inline-flex items-center gap-1`}
                   >
-                    ❓ Registrar por questões
+                    Registrar por questões
                   </Link>
                   <span className="text-xs text-muted-foreground">ou avaliação rápida:</span>
                   {RATINGS.map((rating) => (

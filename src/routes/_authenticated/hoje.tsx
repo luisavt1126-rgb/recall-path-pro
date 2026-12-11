@@ -228,8 +228,8 @@ function Dashboard() {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <Stat label="Sequência de estudos" value={`🔥 ${studyStreak} dia${studyStreak === 1 ? "" : "s"}`} hint="qualquer atividade registrada" />
-        <Stat label="Sem revisão atrasada" value={`✓ ${reviewStreak} dia${reviewStreak === 1 ? "" : "s"}`} hint="dias encerrados com tudo em dia" tone="brand" />
+        <Stat label="Sequência de estudos" value={`${studyStreak} dia${studyStreak === 1 ? "" : "s"}`} hint="qualquer atividade registrada" />
+        <Stat label="Sem revisão atrasada" value={`${reviewStreak} dia${reviewStreak === 1 ? "" : "s"}`} hint="dias encerrados com tudo em dia" tone="brand" />
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
@@ -242,7 +242,7 @@ function Dashboard() {
           }
         >
           {criticalSubjects.length === 0 ? (
-            <Empty>Sem assuntos críticos no momento. 🎉</Empty>
+            <Empty>Sem assuntos críticos no momento.</Empty>
           ) : (
             <div className="space-y-2 text-sm">
               {criticalSubjects.map(({ snap, subject }) => {
@@ -280,7 +280,7 @@ function Dashboard() {
           }
         >
           {pendingReviews.length === 0 ? (
-            <Empty>Nenhuma revisão pendente. Tudo em dia 🎉</Empty>
+            <Empty>Nenhuma revisão pendente. Tudo em dia</Empty>
           ) : (
             <div className="space-y-2 text-sm">
               {pendingReviews.map((r) => {

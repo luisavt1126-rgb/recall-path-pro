@@ -30,7 +30,7 @@ function AuthPage() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate({ to: "/hoje" });
+      if (data.session) navigate({ to: "/calendario" });
     });
   }, [navigate]);
 
@@ -44,16 +44,16 @@ function AuthPage() {
           password,
           options: {
             data: { name },
-            emailRedirectTo: `${window.location.origin}/hoje`,
+            emailRedirectTo: `${window.location.origin}/calendario`,
           },
         });
         if (error) throw error;
         toast.success("Conta criada! Você já pode entrar.");
-        navigate({ to: "/hoje" });
+        navigate({ to: "/calendario" });
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: "/hoje" });
+        navigate({ to: "/calendario" });
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Não foi possível continuar");
@@ -71,7 +71,7 @@ function AuthPage() {
       return;
     }
     if (result.redirected) return;
-    navigate({ to: "/hoje" });
+    navigate({ to: "/calendario" });
   };
 
   return (
@@ -94,7 +94,7 @@ function AuthPage() {
           Continuar com Google
         </button>
 
-        <div className="my-4 flex items-center gap-3 text-[11px] uppercase tracking-wide text-muted-foreground">
+        <div className="my-4 flex items-center gap-3 text-[11px] text-muted-foreground">
           <span className="h-px flex-1 bg-border" /> ou <span className="h-px flex-1 bg-border" />
         </div>
 

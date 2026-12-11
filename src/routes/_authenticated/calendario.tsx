@@ -19,7 +19,7 @@ import { addDays, formatDate, isSameDay, startOfDay } from "@/lib/format";
 export const Route = createFileRoute("/_authenticated/calendario")({
   head: () => ({
     meta: [
-      { title: "Calendário · Residuum" },
+      { title: "Agenda · Residuum" },
       { name: "description", content: "Dashboard mensal operacional de revisões SRS." },
       { property: "og:title", content: "Calendário · Residuum" },
       { property: "og:description", content: "Passados, vencimentos e projeções SRS do mês." },
@@ -125,7 +125,7 @@ function CalendarPage() {
     addPill(k, {
       label: name,
       title: `${name} · ${overdue ? "atrasada" : "agendada"} · ${formatDate(at)}`,
-      color: overdue ? "bg-rose/15 text-rose" : "bg-emerald-500/15 text-emerald-600",
+      color: overdue ? "bg-rose/15 text-rose" : "bg-sage/15 text-sage",
     });
   };
   for (const s of subjects) if (s.next_review_at) pushScheduled(s.name, s.next_review_at);
@@ -192,32 +192,44 @@ function CalendarPage() {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
-        <Stat label="Revisões hoje" value={String(reviewsToday)} tone="brand" />
-        <Stat label="Atrasadas" value={String(overdueCount)} tone={overdueCount > 0 ? "rose" : "default"} />
-        <Stat label="Concluídas" value={String(completedCount)} />
-        <Stat label="Acerto médio" value={totalQuestions ? `${avgAccuracy}%` : "—"} />
-        <Stat label="Cards revisados" value={String(totalCards)} />
-      </div>
-
-      <Panel title="Progresso por Grande Área">
-        {areaProgress.length === 0 ? (
-          <Empty>Nenhum assunto registrado ainda.</Empty>
+      <Panel
+        title="Para hoje"
+        action={
+          <span className="text-sm text-muted-foreground">
+            {reviewsToday + overdueCount === 0
+              ? "Nada pendente"
+              : `${reviewsToday + overdueCount} ${reviewsToday + overdueCount === 1 ? "item" : "itens"}`}
+          </span>
+        }
+      >
+        {reviewsToday + overdueCount === 0 ? (
+          <p className="py-2 text-sm text-muted-foreground">
+            Você está em dia. Se sobrar tempo, adiante uma das próximas revisões.
+          </p>
         ) : (
-          <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-            {areaProgress.map((a) => (
-              <div key={a.area}>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium">{a.area}</span>
-                  <span className="text-muted-foreground">
-                    {a.studied}/{a.total}
-                  </span>
-                </div>
-                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-secondary">
-                  <div className="h-full rounded-full bg-brand" style={{ width: `${a.pct}%` }} />
-                </div>
+          <div className="space-y-4 text-sm">
+            {overdueCount > 0 && (
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-rose">Atrasadas</p>
+                {overdueSubjects.map((s) =>
+                  reviewRow({ key: `s:${s.id}`, name: s.name, at: s.next_review_at as string, subjectId: s.id }, true),
+                )}
+                {overdueDecks.map((d) =>
+                  reviewRow({ key: `d:${d.id}`, name: d.name, at: d.next_review_at as string, subjectId: null }, true),
+                )}
               </div>
-            ))}
+            )}
+            {reviewsToday > 0 && (
+              <div className="space-y-2">
+                {overdueCount > 0 && <p className="text-sm font-medium">Vencem hoje</p>}
+                {todaySubjects.map((s) =>
+                  reviewRow({ key: `s:${s.id}`, name: s.name, at: s.next_review_at as string, subjectId: s.id }, false),
+                )}
+                {todayDecks.map((d) =>
+                  reviewRow({ key: `d:${d.id}`, name: d.name, at: d.next_review_at as string, subjectId: null }, false),
+                )}
+              </div>
+            )}
           </div>
         )}
       </Panel>
@@ -242,7 +254,7 @@ function CalendarPage() {
           >
             <div className="mb-2 grid grid-cols-7 gap-1.5">
               {WEEKDAYS.map((d) => (
-                <p key={d} className="text-center text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                <p key={d} className="text-center text-[10px] font-semibold text-muted-foreground">
                   {d}
                 </p>
               ))}
@@ -262,18 +274,18 @@ function CalendarPage() {
                     onClick={() => setSelectedDay(k)}
                     className={`relative min-h-[56px] rounded-lg border p-1 text-left transition-colors ${
                       isSelected
-                        ? "border-brand ring-1 ring-brand"
+                        ? "border-brand bg-accent"
                         : isToday
-                          ? "border-amber-400 ring-1 ring-amber-400"
+                          ? "border-brand/50"
                           : "border-border hover:border-muted-foreground"
-                    } ${inMonth ? "bg-card" : "bg-muted/30 opacity-50"}`}
+                    } ${inMonth ? (isSelected ? "" : "bg-card") : "bg-muted/30 opacity-50"}`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className={`text-[11px] font-semibold ${isToday ? "text-amber-600" : ""}`}>
+                      <span className={`text-[11px] font-semibold ${isToday ? "text-brand" : ""}`}>
                         {day.getDate()}
                       </span>
                       {completed > 0 && (
-                        <span className="text-[9px] font-semibold text-emerald-600">✓{completed}</span>
+                        <span className="text-[9px] font-semibold text-sage">✓{completed}</span>
                       )}
                     </div>
                     <div className="mt-1 flex flex-col gap-0.5">
@@ -325,30 +337,8 @@ function CalendarPage() {
         </div>
 
         <div className="space-y-5">
-          <Panel title="Revisões" className="p-3">
+          <Panel title="Mais adiante" className="p-3">
             <div className="divide-y divide-border">
-              <SideSection title="Hoje" count={reviewsToday}>
-                <div className="space-y-2 pb-2 text-sm">
-                  {reviewsToday === 0 && <Empty>Nenhuma revisão hoje.</Empty>}
-                  {todaySubjects.map((s) =>
-                    reviewRow({ key: `s:${s.id}`, name: s.name, at: s.next_review_at as string, subjectId: s.id }, false),
-                  )}
-                  {todayDecks.map((d) =>
-                    reviewRow({ key: `d:${d.id}`, name: d.name, at: d.next_review_at as string, subjectId: null }, false),
-                  )}
-                </div>
-              </SideSection>
-              <SideSection title="Atrasadas" count={overdueCount}>
-                <div className="space-y-2 pb-2 text-sm">
-                  {overdueCount === 0 && <Empty>Nada atrasado. 🎉</Empty>}
-                  {overdueSubjects.map((s) =>
-                    reviewRow({ key: `s:${s.id}`, name: s.name, at: s.next_review_at as string, subjectId: s.id }, true),
-                  )}
-                  {overdueDecks.map((d) =>
-                    reviewRow({ key: `d:${d.id}`, name: d.name, at: d.next_review_at as string, subjectId: null }, true),
-                  )}
-                </div>
-              </SideSection>
               <SideSection title="Próximas" count={upcoming.length}>
                 <div className="space-y-2 pb-2 text-sm">
                   {upcoming.length === 0 && <Empty>Nenhuma próxima revisão.</Empty>}
@@ -378,6 +368,37 @@ function CalendarPage() {
           </Panel>
         </div>
       </div>
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+        <Stat label="Revisões hoje" value={String(reviewsToday)} tone="brand" />
+        <Stat label="Atrasadas" value={String(overdueCount)} tone={overdueCount > 0 ? "rose" : "default"} />
+        <Stat label="Concluídas" value={String(completedCount)} />
+        <Stat label="Acerto médio" value={totalQuestions ? `${avgAccuracy}%` : "—"} />
+        <Stat label="Cards revisados" value={String(totalCards)} />
+      </div>
+
+      <Panel title="Progresso por grande área">
+        {areaProgress.length === 0 ? (
+          <Empty>Nenhum assunto registrado ainda.</Empty>
+        ) : (
+          <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+            {areaProgress.map((a) => (
+              <div key={a.area}>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium">{a.area}</span>
+                  <span className="text-muted-foreground">
+                    {a.studied}/{a.total}
+                  </span>
+                </div>
+                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-secondary">
+                  <div className="h-full rounded-full bg-brand" style={{ width: `${a.pct}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </Panel>
+
     </>
   );
 }
