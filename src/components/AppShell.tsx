@@ -110,8 +110,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </aside>
 
-        <main className="min-w-0 flex-1 pb-20 lg:pb-0">
-          <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-4 border-b border-border bg-card/85 px-4 py-4 backdrop-blur sm:px-6">
+        <main className="min-w-0 flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
+          <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-4 border-b border-border bg-card/85 px-4 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] backdrop-blur sm:px-6">
             <div>
               <p className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
                 {longDate(new Date())}
@@ -140,7 +140,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </main>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-border bg-card/95 px-2 py-2 backdrop-blur lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-border bg-card/95 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         {MOBILE_NAV.map(({ to, label, icon: Icon }) => {
           const active = pathname.startsWith(to);
           return (
