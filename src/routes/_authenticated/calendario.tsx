@@ -13,6 +13,7 @@ import {
 } from "@/lib/data";
 import { CORE_AREAS } from "@/lib/areas";
 import { Panel, Empty, Stat } from "@/components/bits";
+import { WeeklyPlanner } from "@/components/WeeklyPlanner";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import { addDays, formatDate, isSameDay, startOfDay } from "@/lib/format";
 
@@ -192,8 +193,10 @@ function CalendarPage() {
 
   return (
     <>
+      <WeeklyPlanner />
+
       <Panel
-        title="Para hoje"
+        title="Revisões para hoje"
         action={
           <span className="text-sm text-muted-foreground">
             {reviewsToday + overdueCount === 0
